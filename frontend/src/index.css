@@ -1,0 +1,124 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Canvas container and canvas styles: Tailwind classes in JSX won't work unless Tailwind is set up,
+   so provide a plain-CSS fallback to ensure the canvas has a visible border and expected behaviour. */
+.canvas-container {
+  display: inline-block;
+  border: 2px solid #9CA3AF; /* approx. Tailwind 'gray-400' */
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 6px;
+}
+
+.canvas-container canvas {
+  display: block;
+  background: white;
+  touch-action: none; /* improve touch drawing behavior */
+}
+
+/* Small helper to make the 28x28 preview render pixelated when scaled */
+.image-preview img {
+  image-rendering: pixelated;
+}
+
+/* Dropdown menu styles */
+.shape-dropdown {
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 2px solid #9CA3AF;
+  border-radius: 6px;
+  background-color: white;
+  cursor: pointer;
+  min-width: 200px;
+  transition: border-color 0.2s;
+}
+
+.shape-dropdown:hover {
+  border-color: #2563EB; /* blue-600 */
+}
+
+.shape-dropdown:focus {
+  outline: none;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Button styles */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 120px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Clear button (red) */
+.btn-clear {
+  background-color: #EF4444; /* red-500 */
+  color: white;
+}
+
+.btn-clear:hover {
+  background-color: #DC2626; /* red-600 */
+}
+
+/* Save button (green) */
+.btn-save {
+  background-color: #10B981; /* green-500 */
+  color: white;
+}
+
+.btn-save:hover {
+  background-color: #059669; /* green-600 */
+}
